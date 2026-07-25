@@ -9,7 +9,7 @@ var velocity := Vector2.ZERO
 var _prev_position := Vector2.ZERO
 var _has_prev := false
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not impacted:
 		elapsed = minf(elapsed + delta, IMPACT_TIME)
 		progress_ratio = elapsed / IMPACT_TIME

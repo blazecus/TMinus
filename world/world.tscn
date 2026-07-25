@@ -22,7 +22,7 @@ shader_parameter/space_altitude = 5000.0
 shader_parameter/away_from_planet = Vector2(0, -1)
 shader_parameter/sky_color = Color(0.45, 0.68, 0.9, 1)
 shader_parameter/horizon_color = Color(0.72, 0.83, 0.92, 1)
-shader_parameter/space_color = Color(0.01, 0.01, 0.03, 1)
+shader_parameter/space_color = Color(0, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_planet"]
 shader = ExtResource("4_planet")
@@ -80,7 +80,7 @@ mouse_filter = 2
 [node name="Planet" type="StaticBody2D" parent="." unique_id=1175340317]
 position = Vector2(576, 80551)
 
-[node name="Visual" type="ColorRect" parent="Planet" unique_id=136280471]
+[node name="Display" type="ColorRect" parent="Planet" unique_id=136280471]
 material = SubResource("ShaderMaterial_planet")
 offset_left = -80000.0
 offset_top = -80000.0
@@ -136,7 +136,7 @@ script = ExtResource("13_asteroidgd")
 
 [node name="Body" type="StaticBody2D" parent="AsteroidPath/Asteroid" unique_id=392029682]
 
-[node name="Visual" type="ColorRect" parent="AsteroidPath/Asteroid/Body" unique_id=190497364]
+[node name="Display" type="ColorRect" parent="AsteroidPath/Asteroid/Body" unique_id=190497364]
 material = SubResource("ShaderMaterial_asteroid")
 offset_left = -8000.0
 offset_top = -8000.0
@@ -162,7 +162,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.02, 0.02, 0.05, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Map" type="Node2D" parent="MapLayer" unique_id=226426596]
 script = ExtResource("9_map")
@@ -246,7 +246,7 @@ theme_override_font_sizes/font_size = 18
 text = "ASTEROID IMPACT: 15:00"
 horizontal_alignment = 2
 
-[node name="EarthVelLabel" type="Label" parent="UI"]
+[node name="EarthVelLabel" type="Label" parent="UI" unique_id=742169375]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -259,7 +259,7 @@ theme_override_font_sizes/font_size = 14
 text = "REL. EARTH: 0 px/s"
 horizontal_alignment = 2
 
-[node name="AsteroidVelLabel" type="Label" parent="UI"]
+[node name="AsteroidVelLabel" type="Label" parent="UI" unique_id=598328489]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0

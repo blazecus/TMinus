@@ -53,8 +53,7 @@ vec3 stars(vec2 uv) {
 void fragment() {
 	float base = clamp(altitude / space_altitude, 0.0, 1.0);
 	vec2 centered = UV - vec2(0.5);
-	// how far this pixel sits along the camera->planet axis, accounting for
-	// camera rotation: 0 = toward the planet (horizon), 1 = away (space)
+
 	float axis = clamp(dot(centered, away_from_planet) + 0.5, 0.0, 1.0);
 	float t = clamp(base + axis * 0.5, 0.0, 1.0);
 
@@ -62,7 +61,7 @@ void fragment() {
 	vec3 col = mix(atmosphere, space_color.rgb, t);
 
 	float star_visibility = smoothstep(0.6, 1.0, t);
-	col += stars(UV) * star_visibility;
+	col = max(col, stars(UV) * star_visibility);
 
 	COLOR = vec4(col, 1.0);
 }

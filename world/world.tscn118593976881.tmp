@@ -80,7 +80,7 @@ mouse_filter = 2
 [node name="Planet" type="StaticBody2D" parent="." unique_id=1175340317]
 position = Vector2(576, 80551)
 
-[node name="Visual" type="ColorRect" parent="Planet" unique_id=136280471]
+[node name="Display" type="ColorRect" parent="Planet" unique_id=136280471]
 material = SubResource("ShaderMaterial_planet")
 offset_left = -80000.0
 offset_top = -80000.0
@@ -136,7 +136,7 @@ script = ExtResource("13_asteroidgd")
 
 [node name="Body" type="StaticBody2D" parent="AsteroidPath/Asteroid" unique_id=392029682]
 
-[node name="Visual" type="ColorRect" parent="AsteroidPath/Asteroid/Body" unique_id=190497364]
+[node name="Display" type="ColorRect" parent="AsteroidPath/Asteroid/Body" unique_id=190497364]
 material = SubResource("ShaderMaterial_asteroid")
 offset_left = -8000.0
 offset_top = -8000.0

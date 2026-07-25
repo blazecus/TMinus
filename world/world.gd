@@ -76,15 +76,19 @@ var lift_valid := false
 
 var hovered_part: RocketPart = null
 
+var _prev_earth_distance := 0.0
+var _prev_asteroid_distance := 0.0
+var _has_prev_distances := false
+
 func _apply_planet_size() -> void:
 	planet.position = Vector2(576.0, 551.0 + PLANET_RADIUS)
 	planet.get_node("CollisionShape2D").shape.radius = PLANET_RADIUS
-	var visual: ColorRect = planet.get_node("Visual")
-	visual.offset_left = -PLANET_RADIUS
-	visual.offset_top = -PLANET_RADIUS
-	visual.offset_right = PLANET_RADIUS
-	visual.offset_bottom = PLANET_RADIUS
-	visual.material.set_shader_parameter("world_size", PLANET_RADIUS * 2.0)
+	var display: ColorRect = planet.get_node("Display")
+	display.offset_left = -PLANET_RADIUS
+	display.offset_top = -PLANET_RADIUS
+	display.offset_right = PLANET_RADIUS
+	display.offset_bottom = PLANET_RADIUS
+	display.material.set_shader_parameter("world_size", PLANET_RADIUS * 2.0)
 	var field: Area2D = planet.get_node("GravityField")
 	field.gravity_point_unit_distance = PLANET_RADIUS
 	field.get_node("FieldShape").shape.radius = PLANET_RADIUS * 15.0
@@ -116,12 +120,12 @@ func _build_asteroid_path() -> void:
 	_apply_asteroid_size()
 
 func _apply_asteroid_size() -> void:
-	var visual: ColorRect = asteroid.get_node("Body/Visual")
-	visual.offset_left = -ASTEROID_RADIUS
-	visual.offset_top = -ASTEROID_RADIUS
-	visual.offset_right = ASTEROID_RADIUS
-	visual.offset_bottom = ASTEROID_RADIUS
-	visual.material.set_shader_parameter("world_size", ASTEROID_RADIUS * 2.0)
+	var display: ColorRect = asteroid.get_node("Body/Display")
+	display.offset_left = -ASTEROID_RADIUS
+	display.offset_top = -ASTEROID_RADIUS
+	display.offset_right = ASTEROID_RADIUS
+	display.offset_bottom = ASTEROID_RADIUS
+	display.material.set_shader_parameter("world_size", ASTEROID_RADIUS * 2.0)
 	asteroid.get_node("Body/CollisionShape2D").shape.radius = ASTEROID_RADIUS
 
 func _ready() -> void:
@@ -142,11 +146,16 @@ func _ready() -> void:
 	for i in TRAY_PART_COUNT:
 		_add_tray_button(PART_TYPES.pick_random())
 	_set_focus(map_node.Focus.ROCKET)
+	focus_earth_button.disabled = true
+	focus_asteroid_button.disabled = true
 
 func _on_warp_button_pressed(index: int) -> void:
 	time_warp_target = WARP_LEVELS[index]
 
 func _set_focus(focus: int) -> void:
+	if not launched and focus != map_node.Focus.ROCKET:
+		focus_rocket_button.button_pressed = true
+		return
 	map_node.set_focus(focus)
 	camera.track_rocket_tilt = focus == map_node.Focus.ROCKET
 	var target: Node2D = rocket
@@ -199,15 +208,19 @@ func _process(delta: float) -> void:
 	sky_material.set_shader_parameter("away_from_planet", away_from_planet)
 	_update_warnings()
 	_update_asteroid_label()
-	_update_relative_velocities()
 	Engine.time_scale = time_warp_target
 
-func _update_relative_velocities() -> void:
-	var earth_speed := rocket.linear_velocity.length()
-	earth_vel_label.text = "REL. EARTH: %d px/s" % roundi(earth_speed)
-
-	var asteroid_speed : float = (rocket.linear_velocity - asteroid.velocity).length()
-	asteroid_vel_label.text = "REL. ASTEROID: %d px/s" % roundi(asteroid_speed)
+func _update_relative_velocities(delta: float) -> void:
+	var earth_distance := rocket.global_position.distance_to(planet.global_position)
+	var asteroid_distance := rocket.global_position.distance_to(asteroid.global_position)
+	if _has_prev_distances and delta > 0.0:
+		var earth_speed := absf(earth_distance - _prev_earth_distance) / delta
+		earth_vel_label.text = "REL. EARTH: %d px/s" % roundi(earth_speed)
+		var asteroid_speed := absf(asteroid_distance - _prev_asteroid_distance) / delta
+		asteroid_vel_label.text = "REL. ASTEROID: %d px/s" % roundi(asteroid_speed)
+	_prev_earth_distance = earth_distance
+	_prev_asteroid_distance = asteroid_distance
+	_has_prev_distances = true
 
 func _update_asteroid_label() -> void:
 	var remaining: float = asteroid.time_remaining()
@@ -244,6 +257,7 @@ func _physics_process(delta: float) -> void:
 	planet.rotation = wrapf(planet.rotation + PLANET_SPIN * delta, 0.0, TAU)
 	if not launched:
 		rocket.global_transform = planet.global_transform * pad_transform
+	_update_relative_velocities(delta)
 
 func position_launch_rig() -> void:
 	if rocket.grid.is_empty():
@@ -277,6 +291,8 @@ func _launch() -> void:
 		_drop_lift()
 	seat_rocket_on_pad()
 	launched = true
+	focus_earth_button.disabled = false
+	focus_asteroid_button.disabled = false
 	position_launch_rig()
 	launch_arm.visible = true
 	launch_arm.get_node("CollisionShape2D").disabled = false

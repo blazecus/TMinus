@@ -45,5 +45,6 @@ void fragment() {
 	float dot_shape = max(core, max(horiz, vert));
 
 	float star = exists * dot_shape * 0.5;
-	COLOR = vec4(star * hash1(cell.x + cell.y), star * hash1(cell.x * cell.y), star * hash1(cell.x * cell.x), 1.0);
+	vec3 star_color = vec3(star * hash1(cell.x + cell.y), star * hash1(cell.x * cell.y), star * hash1(cell.x * cell.x));
+	COLOR = vec4(max(COLOR.rgb, star_color), 1.0);
 }
