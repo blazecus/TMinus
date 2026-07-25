@@ -1,0 +1,354 @@
+[gd_scene format=3 uid="uid://3vwyeg4dvlit"]
+
+[ext_resource type="Script" uid="uid://h6q5bwc2h62p" path="res://world/world.gd" id="1_tcf2h"]
+[ext_resource type="PackedScene" uid="uid://qw8wai735r3s" path="res://ship/rocket.tscn" id="2_tcf2h"]
+[ext_resource type="Shader" uid="uid://c5ys7as5m8bvp" path="res://world/sky.gdshader" id="3_sky"]
+[ext_resource type="Shader" uid="uid://co2k7415uad26" path="res://world/planet.gdshader" id="4_planet"]
+[ext_resource type="Texture2D" uid="uid://bh2hqiaoyyt3e" path="res://assets/launchpad.png" id="5_sc4t8"]
+[ext_resource type="Texture2D" uid="uid://dk80oo6adtkb4" path="res://assets/arm_left.png" id="6_ai45w"]
+[ext_resource type="Texture2D" uid="uid://dg6uxoyl50xtx" path="res://assets/rig.png" id="7_4papg"]
+[ext_resource type="Script" uid="uid://buwdysml3x8hq" path="res://world/trajectory.gd" id="8_traj"]
+[ext_resource type="Script" uid="uid://bg2qhrtsy0rkh" path="res://world/map.gd" id="9_map"]
+[ext_resource type="Texture2D" uid="uid://dmxe8vt00gn0j" path="res://assets/earth_icon.png" id="10_earth"]
+[ext_resource type="Texture2D" uid="uid://cx1fcviqlxoll" path="res://assets/rocket_icon.png" id="11_ricon"]
+[ext_resource type="Texture2D" uid="uid://d0haqqri43emk" path="res://assets/asteroid_icon.png" id="12_asteroid"]
+[ext_resource type="Script" uid="uid://ctygncxn17uai" path="res://world/asteroid.gd" id="13_asteroidgd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("3_sky")
+shader_parameter/altitude = 0.0
+shader_parameter/space_altitude = 5000.0
+shader_parameter/sky_color = Color(0.45, 0.68, 0.9, 1)
+shader_parameter/horizon_color = Color(0.72, 0.83, 0.92, 1)
+shader_parameter/space_color = Color(0.01, 0.01, 0.03, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_planet"]
+shader = ExtResource("4_planet")
+shader_parameter/surface_color = Color(0.33, 0.55, 0.29, 1)
+shader_parameter/core_color = Color(0.16, 0.2, 0.17, 1)
+shader_parameter/world_size = 160000.0
+shader_parameter/pixel_size = 4.0
+shader_parameter/noise_strength = 0.035
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_planet"]
+radius = 80000.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gravity"]
+radius = 1200000.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pad"]
+size = Vector2(192, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(16, 192)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_asteroid"]
+shader = ExtResource("4_planet")
+shader_parameter/surface_color = Color(0.42, 0.38, 0.34, 1)
+shader_parameter/core_color = Color(0.18, 0.16, 0.14, 1)
+shader_parameter/world_size = 160000.0
+shader_parameter/pixel_size = 4.0
+shader_parameter/noise_strength = 0.07
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_asteroid"]
+radius = 8000.0
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_warp"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_focus"]
+
+[node name="World" type="Node2D" unique_id=1116321613]
+script = ExtResource("1_tcf2h")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1598221066]
+layer = -1
+
+[node name="Sky" type="ColorRect" parent="Background" unique_id=650427577]
+material = SubResource("ShaderMaterial_sky")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Planet" type="StaticBody2D" parent="." unique_id=1175340317]
+position = Vector2(576, 80551)
+
+[node name="Visual" type="ColorRect" parent="Planet" unique_id=136280471]
+material = SubResource("ShaderMaterial_planet")
+offset_left = -80000.0
+offset_top = -80000.0
+offset_right = 80000.0
+offset_bottom = 80000.0
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet" unique_id=1241011206]
+shape = SubResource("CircleShape2D_planet")
+
+[node name="GravityField" type="Area2D" parent="Planet" unique_id=1646904437]
+gravity_space_override = 3
+gravity_point = true
+gravity_point_unit_distance = 80000.0
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+gravity = 100.0
+
+[node name="FieldShape" type="CollisionShape2D" parent="Planet/GravityField" unique_id=1993834434]
+shape = SubResource("CircleShape2D_gravity")
+
+[node name="LaunchPad" type="StaticBody2D" parent="Planet" unique_id=815438689]
+position = Vector2(-80, -80000)
+
+[node name="Sprite2D" type="Sprite2D" parent="Planet/LaunchPad" unique_id=119348372]
+texture = ExtResource("5_sc4t8")
+
+[node name="PadCollision" type="CollisionShape2D" parent="Planet/LaunchPad" unique_id=1194214098]
+shape = SubResource("RectangleShape2D_pad")
+
+[node name="Arm" type="StaticBody2D" parent="Planet/LaunchPad" unique_id=1103530290]
+position = Vector2(-72, -104)
+
+[node name="ArmSprite" type="Sprite2D" parent="Planet/LaunchPad/Arm" unique_id=713441781]
+texture = ExtResource("6_ai45w")
+
+[node name="Rig" type="Sprite2D" parent="Planet/LaunchPad/Arm" unique_id=1290391354]
+position = Vector2(48, 20)
+texture = ExtResource("7_4papg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/LaunchPad/Arm" unique_id=1596399071]
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="Trajectory" type="Node2D" parent="." unique_id=892719436]
+script = ExtResource("8_traj")
+
+[node name="AsteroidPath" type="Path2D" parent="." unique_id=1294798493]
+
+[node name="Asteroid" type="PathFollow2D" parent="AsteroidPath" unique_id=1210081157]
+rotates = false
+script = ExtResource("13_asteroidgd")
+
+[node name="Body" type="StaticBody2D" parent="AsteroidPath/Asteroid" unique_id=392029682]
+
+[node name="Visual" type="ColorRect" parent="AsteroidPath/Asteroid/Body" unique_id=190497364]
+material = SubResource("ShaderMaterial_asteroid")
+offset_left = -8000.0
+offset_top = -8000.0
+offset_right = 8000.0
+offset_bottom = 8000.0
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AsteroidPath/Asteroid/Body" unique_id=1627766980]
+shape = SubResource("CircleShape2D_asteroid")
+
+[node name="Rocket" parent="." unique_id=347456168 instance=ExtResource("2_tcf2h")]
+position = Vector2(496, 535)
+
+[node name="MapLayer" type="CanvasLayer" parent="." unique_id=1477484389]
+layer = 5
+visible = false
+
+[node name="Background" type="ColorRect" parent="MapLayer" unique_id=1178133535]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.05, 1)
+
+[node name="Map" type="Node2D" parent="MapLayer" unique_id=226426596]
+script = ExtResource("9_map")
+
+[node name="EarthIcon" type="Sprite2D" parent="MapLayer/Map" unique_id=1946521546]
+texture = ExtResource("10_earth")
+
+[node name="AsteroidTrail" type="Line2D" parent="MapLayer/Map" unique_id=619330922]
+width = 1.5
+default_color = Color(1, 0.6, 0.3, 0.4)
+
+[node name="Path" type="Line2D" parent="MapLayer/Map" unique_id=673941157]
+width = 1.5
+default_color = Color(1, 1, 1, 0.5)
+
+[node name="RocketIcon" type="Sprite2D" parent="MapLayer/Map" unique_id=954237974]
+texture = ExtResource("11_ricon")
+
+[node name="AsteroidIcon" type="Sprite2D" parent="MapLayer/Map" unique_id=997323287]
+texture = ExtResource("12_asteroid")
+
+[node name="GhostAsteroid" type="Sprite2D" parent="MapLayer/Map" unique_id=2020083848]
+visible = false
+modulate = Color(1, 1, 1, 0.45)
+texture = ExtResource("12_asteroid")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=816222877]
+layer = 6
+
+[node name="Countdown" type="Label" parent="UI" unique_id=1320038475]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 40
+text = "T-30"
+horizontal_alignment = 1
+
+[node name="LaunchButton" type="Button" parent="UI" unique_id=1629240832]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 64.0
+offset_right = 70.0
+offset_bottom = 96.0
+text = "LAUNCH NOW"
+
+[node name="StabilizeButton" type="Button" parent="UI" unique_id=922431594]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -120.0
+offset_right = -16.0
+offset_bottom = -88.0
+grow_horizontal = 0
+grow_vertical = 0
+toggle_mode = true
+button_pressed = true
+text = "STABILIZE: ON"
+
+[node name="AsteroidLabel" type="Label" parent="UI" unique_id=158407308]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "ASTEROID IMPACT: 15:00"
+horizontal_alignment = 2
+
+[node name="Warning" type="Label" parent="UI" unique_id=873663016]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 104.0
+offset_right = 300.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 0.35, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="ThrottleBar" type="ProgressBar" parent="UI" unique_id=1631562883]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -100.0
+offset_right = 44.0
+offset_bottom = 100.0
+grow_vertical = 2
+fill_mode = 3
+show_percentage = false
+
+[node name="ThrottleLabel" type="Label" parent="UI" unique_id=1172166516]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = 104.0
+offset_right = 52.0
+offset_bottom = 128.0
+text = "0%"
+horizontal_alignment = 1
+
+[node name="TimeWarpButtons" type="HBoxContainer" parent="UI" unique_id=761598567]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = 136.0
+offset_right = 132.0
+offset_bottom = 164.0
+theme_override_constants/separation = 4
+
+[node name="Warp1xButton" type="Button" parent="UI/TimeWarpButtons" unique_id=401640218]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_warp")
+text = "1X"
+
+[node name="Warp2xButton" type="Button" parent="UI/TimeWarpButtons" unique_id=722212167]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_warp")
+text = "2X"
+
+[node name="Warp4xButton" type="Button" parent="UI/TimeWarpButtons" unique_id=1929290839]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_warp")
+text = "4X"
+
+[node name="Warp8xButton" type="Button" parent="UI/TimeWarpButtons" unique_id=1647345057]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_warp")
+text = "8X"
+
+[node name="FocusButtons" type="HBoxContainer" parent="UI" unique_id=98629543]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 148.0
+offset_bottom = 52.0
+theme_override_constants/separation = 8
+
+[node name="RocketButton" type="Button" parent="UI/FocusButtons" unique_id=78291323]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_focus")
+icon = ExtResource("11_ricon")
+expand_icon = true
+
+[node name="EarthButton" type="Button" parent="UI/FocusButtons" unique_id=1699882641]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_focus")
+icon = ExtResource("10_earth")
+expand_icon = true
+
+[node name="AsteroidButton" type="Button" parent="UI/FocusButtons" unique_id=879517391]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_focus")
+icon = ExtResource("12_asteroid")
+expand_icon = true
+
+[node name="Tray" type="HBoxContainer" parent="UI" unique_id=1209852121]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -84.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1

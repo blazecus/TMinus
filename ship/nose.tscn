@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cx2bb6kyl8r51"]
+
+[ext_resource type="Script" uid="uid://bynpk2i7wassy" path="res://ship/nose.gd" id="1_i8y3q"]
+[ext_resource type="Texture2D" uid="uid://igerq1blgr2w" path="res://assets/nose.png" id="1_k6oox"]
+
+[node name="Nose" type="Sprite2D" unique_id=1806723742]
+texture = ExtResource("1_k6oox")
+script = ExtResource("1_i8y3q")

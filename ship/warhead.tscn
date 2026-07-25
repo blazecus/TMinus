@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b0cb7yaaylf1e"]
+
+[ext_resource type="Texture2D" uid="uid://boodb2ktvblo3" path="res://assets/warhead.png" id="1_iw5j2"]
+[ext_resource type="Script" uid="uid://c1mful3fge1bf" path="res://ship/warhead.gd" id="2_iw5j2"]
+
+[node name="Warhead" type="Sprite2D" unique_id=1404217185]
+texture = ExtResource("1_iw5j2")
+script = ExtResource("2_iw5j2")

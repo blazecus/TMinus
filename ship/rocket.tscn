@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://qw8wai735r3s"]
+
+[ext_resource type="Script" uid="uid://urot5d8e8xdp" path="res://ship/rocket.gd" id="1_s8veo"]
+[ext_resource type="Script" uid="uid://d1voxwwki8x8j" path="res://ship/camera.gd" id="2_cam"]
+[ext_resource type="Shader" uid="uid://bvboaghyy41w0" path="res://ship/entry_heat.gdshader" id="3_entry"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_entry"]
+shader = ExtResource("3_entry")
+shader_parameter/tex_size = Vector2(128, 192)
+shader_parameter/wind_dir = Vector2(0, -1)
+shader_parameter/intensity = 0.0
+shader_parameter/core_color = Color(1, 0.98, 0.85, 1)
+shader_parameter/mid_color = Color(1, 0.55, 0.1, 1)
+shader_parameter/edge_color = Color(0.85, 0.2, 0.05, 1)
+
+[node name="Rocket" type="RigidBody2D" unique_id=882560114]
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_s8veo")
+
+[node name="EntryHeat" type="ColorRect" parent="." unique_id=2085512399]
+visible = false
+z_index = 1
+material = SubResource("ShaderMaterial_entry")
+mouse_filter = 2
+
+[node name="Thrusters" type="Node2D" parent="." unique_id=1258414481]
+
+[node name="FuelTanks" type="Node2D" parent="." unique_id=1853532367]
+
+[node name="Warheads" type="Node2D" parent="." unique_id=461649902]
+
+[node name="Noses" type="Node2D" parent="." unique_id=1153630010]
+
+[node name="ControlUnits" type="Node2D" parent="." unique_id=670927399]
+
+[node name="CollisionShapes" type="Node2D" parent="." unique_id=295721975]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=689468016]
+script = ExtResource("2_cam")

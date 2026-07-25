@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cg5ekbv3kajs"]
+
+[ext_resource type="Texture2D" uid="uid://lnlhuwjn5q3o" path="res://assets/fuel_tank.png" id="1_28rsp"]
+[ext_resource type="Script" uid="uid://dpa1h1qohyipp" path="res://ship/fuel_tank.gd" id="1_k07pe"]
+
+[node name="FuelTank" type="Sprite2D" unique_id=778973778]
+texture = ExtResource("1_28rsp")
+script = ExtResource("1_k07pe")

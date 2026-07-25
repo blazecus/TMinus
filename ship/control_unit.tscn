@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dx15nu1nyvlq3"]
+
+[ext_resource type="Script" uid="uid://belp8fpsetm5h" path="res://ship/control_unit.gd" id="1_m6qko"]
+[ext_resource type="Texture2D" uid="uid://bvg0wwm6im5d2" path="res://assets/control_unit.png" id="1_sd10i"]
+[ext_resource type="Shader" path="res://ship/jet.gdshader" id="2_jet"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_left"]
+shader = ExtResource("2_jet")
+shader_parameter/intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_right"]
+shader = ExtResource("2_jet")
+shader_parameter/intensity = 0.0
+
+[node name="ControlUnit" type="Sprite2D" unique_id=655953692]
+texture = ExtResource("1_sd10i")
+script = ExtResource("1_m6qko")
+
+[node name="LeftJet" type="Node2D" parent="."]
+position = Vector2(-8, 0)
+rotation = 1.5707964
+z_index = -1
+
+[node name="Rect" type="ColorRect" parent="LeftJet"]
+material = SubResource("ShaderMaterial_left")
+offset_left = -4.0
+offset_right = 4.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="RightJet" type="Node2D" parent="."]
+position = Vector2(8, 0)
+rotation = -1.5707964
+z_index = -1
+
+[node name="Rect" type="ColorRect" parent="RightJet"]
+material = SubResource("ShaderMaterial_right")
+offset_left = -4.0
+offset_right = 4.0
+offset_bottom = 24.0
+mouse_filter = 2

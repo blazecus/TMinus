@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dcvhdajngptdg"]
+
+[ext_resource type="Texture2D" uid="uid://dppue08lnopwx" path="res://assets/thruster.png" id="1_23etr"]
+[ext_resource type="Script" uid="uid://dy2gr1kgjh6gj" path="res://ship/thruster.gd" id="2_23etr"]
+[ext_resource type="Shader" uid="uid://b1kk24k8akjtu" path="res://ship/flame.gdshader" id="3_flame"]
+[ext_resource type="Shader" uid="uid://c3ci7vs5nbp1r" path="res://ship/heat.gdshader" id="4_heat"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_heat"]
+shader = ExtResource("4_heat")
+shader_parameter/temperature = 0.0
+shader_parameter/glow_color = Color(1, 0.25, 0.08, 1)
+shader_parameter/gray_tolerance = 0.12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flame"]
+shader = ExtResource("3_flame")
+shader_parameter/intensity = 0.0
+shader_parameter/grid = Vector2(16, 48)
+shader_parameter/core_color = Color(1, 0.95, 0.7, 1)
+shader_parameter/mid_color = Color(1, 0.6, 0.15, 1)
+shader_parameter/edge_color = Color(0.9, 0.25, 0.05, 1)
+
+[node name="Thruster" type="Sprite2D" unique_id=731550261]
+material = SubResource("ShaderMaterial_heat")
+texture = ExtResource("1_23etr")
+script = ExtResource("2_23etr")
+
+[node name="Flame" type="ColorRect" parent="." unique_id=1686280750]
+z_index = -1
+material = SubResource("ShaderMaterial_flame")
+offset_left = -8.0
+offset_top = 5.0
+offset_right = 8.0
+offset_bottom = 53.0
+mouse_filter = 2
