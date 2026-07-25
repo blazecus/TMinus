@@ -21,9 +21,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	var parent: Node2D = get_parent()
-	var target_local_rotation := 0.0
-	if not (track_rocket_tilt and not parent.launched):
-		target_local_rotation = -parent.global_rotation
+	var follow_tilt: bool = track_rocket_tilt and (not parent.launched or parent.guided)
+	var target_local_rotation := 0.0 if follow_tilt else -parent.global_rotation
 	var blend := 1.0 - exp(-ROTATION_SPEED * delta)
 	rotation = lerp_angle(rotation, target_local_rotation, blend)
 	zoom = zoom.lerp(Vector2.ONE * target_zoom, 1.0 - exp(-ZOOM_SPEED * delta))

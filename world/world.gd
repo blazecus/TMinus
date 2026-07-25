@@ -30,6 +30,8 @@ const TRAY_PART_COUNT := 3
 @onready var asteroid_path: Path2D = $AsteroidPath
 @onready var asteroid: PathFollow2D = $AsteroidPath/Asteroid
 @onready var asteroid_label: Label = $UI/AsteroidLabel
+@onready var earth_vel_label: Label = $UI/EarthVelLabel
+@onready var asteroid_vel_label: Label = $UI/AsteroidVelLabel
 @onready var focus_rocket_button: Button = $UI/FocusButtons/RocketButton
 @onready var focus_earth_button: Button = $UI/FocusButtons/EarthButton
 @onready var focus_asteroid_button: Button = $UI/FocusButtons/AsteroidButton
@@ -139,6 +141,7 @@ func _ready() -> void:
 		warp_buttons[i].pressed.connect(_on_warp_button_pressed.bind(i))
 	for i in TRAY_PART_COUNT:
 		_add_tray_button(PART_TYPES.pick_random())
+	_set_focus(map_node.Focus.ROCKET)
 
 func _on_warp_button_pressed(index: int) -> void:
 	time_warp_target = WARP_LEVELS[index]
@@ -189,11 +192,22 @@ func _process(delta: float) -> void:
 	_update_hover()
 	throttle_bar.value = rocket.throttle
 	throttle_label.text = "%d%%" % roundi(rocket.throttle)
-	var altitude := rocket.global_position.distance_to(planet.global_position) - PLANET_RADIUS
+	var altitude := camera.global_position.distance_to(planet.global_position) - PLANET_RADIUS
 	sky_material.set_shader_parameter("altitude", maxf(altitude, 0.0))
+	var to_planet := planet.global_position - camera.global_position
+	var away_from_planet := -to_planet.normalized().rotated(-camera.global_rotation)
+	sky_material.set_shader_parameter("away_from_planet", away_from_planet)
 	_update_warnings()
 	_update_asteroid_label()
+	_update_relative_velocities()
 	Engine.time_scale = time_warp_target
+
+func _update_relative_velocities() -> void:
+	var earth_speed := rocket.linear_velocity.length()
+	earth_vel_label.text = "REL. EARTH: %d px/s" % roundi(earth_speed)
+
+	var asteroid_speed : float = (rocket.linear_velocity - asteroid.velocity).length()
+	asteroid_vel_label.text = "REL. ASTEROID: %d px/s" % roundi(asteroid_speed)
 
 func _update_asteroid_label() -> void:
 	var remaining: float = asteroid.time_remaining()
@@ -227,7 +241,7 @@ func _update_warnings() -> void:
 	warning_label.text = "\n".join(warnings)
 
 func _physics_process(delta: float) -> void:
-	planet.rotation += PLANET_SPIN * delta
+	planet.rotation = wrapf(planet.rotation + PLANET_SPIN * delta, 0.0, TAU)
 	if not launched:
 		rocket.global_transform = planet.global_transform * pad_transform
 
@@ -343,8 +357,7 @@ func _input(event: InputEvent) -> void:
 			_set_map_shown(true)
 			get_viewport().set_input_as_handled()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and map_shown:
-			if not map_node.zoom_in():
-				_set_map_shown(false)
+			map_node.zoom_in()
 			get_viewport().set_input_as_handled()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:

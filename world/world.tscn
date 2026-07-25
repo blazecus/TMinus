@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dg6uxoyl50xtx" path="res://assets/rig.png" id="7_4papg"]
 [ext_resource type="Script" uid="uid://buwdysml3x8hq" path="res://world/trajectory.gd" id="8_traj"]
 [ext_resource type="Script" uid="uid://bg2qhrtsy0rkh" path="res://world/map.gd" id="9_map"]
+[ext_resource type="Shader" uid="uid://c6eagsgoqlw33" path="res://world/space.gdshader" id="10_dqqhb"]
 [ext_resource type="Texture2D" uid="uid://dmxe8vt00gn0j" path="res://assets/earth_icon.png" id="10_earth"]
 [ext_resource type="Texture2D" uid="uid://cx1fcviqlxoll" path="res://assets/rocket_icon.png" id="11_ricon"]
 [ext_resource type="Texture2D" uid="uid://d0haqqri43emk" path="res://assets/asteroid_icon.png" id="12_asteroid"]
@@ -18,6 +19,7 @@
 shader = ExtResource("3_sky")
 shader_parameter/altitude = 0.0
 shader_parameter/space_altitude = 5000.0
+shader_parameter/away_from_planet = Vector2(0, -1)
 shader_parameter/sky_color = Color(0.45, 0.68, 0.9, 1)
 shader_parameter/horizon_color = Color(0.72, 0.83, 0.92, 1)
 shader_parameter/space_color = Color(0.01, 0.01, 0.03, 1)
@@ -27,7 +29,7 @@ shader = ExtResource("4_planet")
 shader_parameter/surface_color = Color(0.33, 0.55, 0.29, 1)
 shader_parameter/core_color = Color(0.16, 0.2, 0.17, 1)
 shader_parameter/world_size = 160000.0
-shader_parameter/pixel_size = 4.0
+shader_parameter/pixel_size = 1.0
 shader_parameter/noise_strength = 0.035
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_planet"]
@@ -52,6 +54,9 @@ shader_parameter/noise_strength = 0.07
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_asteroid"]
 radius = 8000.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ocfjn"]
+shader = ExtResource("10_dqqhb")
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_warp"]
 
@@ -113,6 +118,7 @@ position = Vector2(-72, -104)
 texture = ExtResource("6_ai45w")
 
 [node name="Rig" type="Sprite2D" parent="Planet/LaunchPad/Arm" unique_id=1290391354]
+z_index = 2
 position = Vector2(48, 20)
 texture = ExtResource("7_4papg")
 
@@ -149,6 +155,7 @@ layer = 5
 visible = false
 
 [node name="Background" type="ColorRect" parent="MapLayer" unique_id=1178133535]
+material = SubResource("ShaderMaterial_ocfjn")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -181,6 +188,9 @@ texture = ExtResource("12_asteroid")
 visible = false
 modulate = Color(1, 1, 1, 0.45)
 texture = ExtResource("12_asteroid")
+
+[node name="HoverPoint" type="Sprite2D" parent="MapLayer/Map" unique_id=2087444081]
+visible = false
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=816222877]
 layer = 6
@@ -234,6 +244,32 @@ offset_bottom = 40.0
 theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
 theme_override_font_sizes/font_size = 18
 text = "ASTEROID IMPACT: 15:00"
+horizontal_alignment = 2
+
+[node name="EarthVelLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 44.0
+offset_right = -10.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "REL. EARTH: 0 px/s"
+horizontal_alignment = 2
+
+[node name="AsteroidVelLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 64.0
+offset_right = -10.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(1, 0.75, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "REL. ASTEROID: 0 px/s"
 horizontal_alignment = 2
 
 [node name="Warning" type="Label" parent="UI" unique_id=873663016]
@@ -321,6 +357,7 @@ theme_override_constants/separation = 8
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 toggle_mode = true
+button_pressed = true
 button_group = SubResource("ButtonGroup_focus")
 icon = ExtResource("11_ricon")
 expand_icon = true
@@ -329,7 +366,6 @@ expand_icon = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 toggle_mode = true
-button_pressed = true
 button_group = SubResource("ButtonGroup_focus")
 icon = ExtResource("10_earth")
 expand_icon = true

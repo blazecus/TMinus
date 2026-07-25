@@ -15,12 +15,13 @@ const PATH_COLOR_HOVER := Color(1.0, 1.0, 0.6, 0.9)
 enum Focus { ROCKET, EARTH, ASTEROID }
 
 var map_zoom := 1.0
-var focus := Focus.EARTH
+var focus := Focus.ROCKET
 
 @onready var world_node: Node2D = $"../.."
 @onready var map_scale: float = PLANET_MAP_DIAMETER / (2.0 * world_node.PLANET_RADIUS)
 @onready var rocket: RigidBody2D = $"../../Rocket"
 @onready var planet: Node2D = $"../../Planet"
+@onready var launchpad: StaticBody2D = $"../../Planet/LaunchPad"
 @onready var trajectory: Node2D = $"../../Trajectory"
 @onready var asteroid_path: Path2D = $"../../AsteroidPath"
 @onready var asteroid: PathFollow2D = $"../../AsteroidPath/Asteroid"
@@ -30,10 +31,18 @@ var focus := Focus.EARTH
 @onready var path: Line2D = $Path
 @onready var asteroid_trail: Line2D = $AsteroidTrail
 @onready var ghost_asteroid: Sprite2D = $GhostAsteroid
+@onready var hover_point: Sprite2D = $HoverPoint
 
 func _ready() -> void:
 	_make_dashed(path, PATH_COLOR)
 	_make_dashed(asteroid_trail, Color(1.0, 0.6, 0.3, 0.4))
+	var dot_img := Image.create(6, 6, false, Image.FORMAT_RGBA8)
+	dot_img.fill(Color(1.0, 1.0, 1.0, 0.0))
+	for x in 6:
+		for y in 6:
+			if Vector2(x, y).distance_to(Vector2(2.5, 2.5)) <= 2.5:
+				dot_img.set_pixel(x, y, Color(1.0, 1.0, 0.6, 1.0))
+	hover_point.texture = ImageTexture.create_from_image(dot_img)
 
 func _make_dashed(line: Line2D, color: Color) -> void:
 	var img := Image.create(12, 2, false, Image.FORMAT_RGBA8)
@@ -64,7 +73,7 @@ func _focus_position() -> Vector2:
 		Focus.ASTEROID:
 			return asteroid.global_position
 		_:
-			return planet.global_position
+			return launchpad.global_position
 
 func _to_map(p: Vector2, center: Vector2) -> Vector2:
 	return center + (p - _focus_position()) * map_scale * map_zoom
@@ -95,14 +104,17 @@ func _update_path_hover(center: Vector2) -> void:
 	var mouse := get_viewport().get_mouse_position()
 	var best_dist := INF
 	var best_time := 0.0
+	var best_point := Vector2.ZERO
 	for i in trajectory.points.size():
 		var screen_p := _to_map(trajectory.points[i], center)
 		var d := screen_p.distance_squared_to(mouse)
 		if d < best_dist:
 			best_dist = d
 			best_time = trajectory.times[i]
+			best_point = screen_p
 	if sqrt(best_dist) > HOVER_THRESHOLD:
 		ghost_asteroid.visible = false
+		hover_point.visible = false
 		path.width = PATH_WIDTH
 		path.default_color = PATH_COLOR
 		return
@@ -113,6 +125,8 @@ func _update_path_hover(center: Vector2) -> void:
 	ghost_asteroid.position = _to_map(future_pos, center)
 	ghost_asteroid.scale = Vector2.ONE * clampf(1.5 * map_zoom, 1.0, 4.0)
 	ghost_asteroid.visible = true
+	hover_point.position = best_point
+	hover_point.visible = true
 	path.width = PATH_WIDTH_HOVER
 	path.default_color = PATH_COLOR_HOVER
 

@@ -22,7 +22,8 @@ func _init() -> void:
 func _draw() -> void:
 	var size := Vector2(grid_size) * CELL_SIZE
 	var margin := 2.0
-	var bar := Rect2(-size.x * 0.5 + margin, -size.y * 0.5 + margin, size.x - margin * 2.0, 3.0)
+	var bar_height := 3.0
+	var bar := Rect2(-size.x * 0.5 + margin, -bar_height * 0.5, size.x - margin * 2.0, bar_height)
 	draw_rect(bar, Color(0.0, 0.0, 0.0, 0.65))
 	var fill := bar.grow(-1.0)
 	fill.size.x *= fuel / MAX_FUEL
