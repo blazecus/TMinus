@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://olxwg201d42v"]
+
+[ext_resource type="Theme" uid="uid://ceq5b7qe5umby" path="res://world/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://bx1aa2l33eygi" path="res://menus/credits.gd" id="2_script"]
+[ext_resource type="Shader" uid="uid://c6eagsgoqlw33" path="res://world/space.gdshader" id="3_5jbn1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nc6jr"]
+shader = ExtResource("3_5jbn1")
+
+[node name="Credits" type="Control" unique_id=790325871]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=364742727]
+material = SubResource("ShaderMaterial_nc6jr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1324278408]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 40.0
+offset_right = 126.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="." unique_id=330903415]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -210.0
+offset_right = 254.0
+offset_bottom = 177.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Art and programming by Jack Blazes (blazec)
+
+Music: 
+Kevin Macleod:
+Babylon, It is Lost, Jellyfish in Space, 
+Odyssey, Basement Floor
+
+SFX:
+https://sounddino.com
+https://pixabay.com
+
+Font: 
+https://www.dafont.com/nasalization.font
+
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="." unique_id=719605897]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -112.0
+offset_right = 62.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BACK"

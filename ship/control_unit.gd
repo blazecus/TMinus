@@ -1,6 +1,7 @@
+class_name ControlUnit
 extends RocketPart
 
-const CONTROL_POWER := 300.0
+var control_power := 300.0
 
 func _init() -> void:
 	mass = 2.0
@@ -36,5 +37,5 @@ func _physics_process(delta: float) -> void:
 	var effective := _effective_input()
 	if effective == 0.0:
 		return
-	rocket.apply_force(Vector2.RIGHT.rotated(rocket.rotation) * CONTROL_POWER * effective,
+	rocket.apply_force(Vector2.RIGHT.rotated(rocket.rotation) * control_power * effective,
 			global_position - rocket.global_position)

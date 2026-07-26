@@ -1,5 +1,8 @@
 extends RigidBody2D
 
+signal asteroid_hit(world_point: Vector2)
+signal planet_hit(world_point: Vector2, relative_speed: float)
+
 const THRUSTER_SCENE := preload("res://ship/Thruster.tscn")
 const FUEL_TANK_SCENE := preload("res://ship/fuel_tank.tscn")
 const WARHEAD_SCENE := preload("res://ship/warhead.tscn")
@@ -34,6 +37,15 @@ var launch_ray_angle := 0.0
 var grid := {}
 var collision_owner := {}
 var stabilize_enabled := true
+
+var asteroid_target: StaticBody2D = null
+var _hit_asteroid := false
+var _hit_planet := false
+
+var engine_intensity := 0.0
+var rcs_intensity := 0.0
+var drag_intensity := 0.0
+var atmosphere_density := 1.0
 
 func _build_entry_mask() -> void:
 	if grid.is_empty():
@@ -86,6 +98,24 @@ func launch(initial_velocity := Vector2.ZERO, planet_node: Node2D = null, spin :
 func _ready():
 	spawn_initial_ship()
 
+func stop_flight() -> void:
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
+	throttle = 0.0
+	rotation_input = 0.0
+	launched = false
+	guided = false
+	freeze = true
+
+func reset_for_relaunch() -> void:
+	stop_flight()
+	_hit_asteroid = false
+	_hit_planet = false
+	visible = true
+	for tank in $FuelTanks.get_children():
+		tank.fuel = tank.max_fuel
+	$EntryHeat.visible = false
+
 func calculate_stats() -> void:
 	pass
 
@@ -122,11 +152,12 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, 
 func attached_neighbors(part: RocketPart) -> Array[RocketPart]:
 	var result: Array[RocketPart] = []
 	for cell in part.occupied_cells():
+		var local_cell := cell - part.grid_position
 		for dir in DIRECTIONS:
 			var neighbor: RocketPart = grid.get(cell + dir)
 			if neighbor == null or neighbor == part or result.has(neighbor):
 				continue
-			if part.can_attach_towards(dir) and neighbor.can_attach_towards(-dir):
+			if part.can_attach_towards(dir, local_cell) and neighbor.can_attach_towards(-dir, cell + dir - neighbor.grid_position):
 				result.append(neighbor)
 	return result
 
@@ -148,9 +179,11 @@ func can_place_part(part: RocketPart, cell: Vector2i) -> bool:
 	if grid.is_empty():
 		return true
 	for c in part.cells_at(cell):
+		var local_cell := c - cell
 		for dir in DIRECTIONS:
 			var neighbor: RocketPart = grid.get(c + dir)
-			if neighbor != null and part.can_attach_towards(dir) and neighbor.can_attach_towards(-dir):
+			if neighbor != null and part.can_attach_towards(dir, local_cell) \
+					and neighbor.can_attach_towards(-dir, c + dir - neighbor.grid_position):
 				return true
 	return false
 
@@ -198,10 +231,13 @@ func can_place_group(parts: Array, targets: Array) -> bool:
 		return true
 	for i in parts.size():
 		var part := parts[i] as RocketPart
-		for c in part.cells_at(targets[i]):
+		var target: Vector2i = targets[i]
+		for c in part.cells_at(target):
+			var local_cell: Vector2i = c - target
 			for dir in DIRECTIONS:
 				var neighbor: RocketPart = grid.get(c + dir)
-				if neighbor != null and part.can_attach_towards(dir) and neighbor.can_attach_towards(-dir):
+				if neighbor != null and part.can_attach_towards(dir, local_cell) \
+						and neighbor.can_attach_towards(-dir, c + dir - neighbor.grid_position):
 					return true
 	return false
 
@@ -303,13 +339,18 @@ func update_center_of_mass() -> void:
 func update_camera_center() -> void:
 	if grid.is_empty():
 		return
+	var min_x: int = grid.keys()[0].x
+	var max_x := min_x
 	var min_y: int = grid.keys()[0].y
 	var max_y := min_y
 	for cell: Vector2i in grid.keys():
+		min_x = mini(min_x, cell.x)
+		max_x = maxi(max_x, cell.x)
 		min_y = mini(min_y, cell.y)
 		max_y = maxi(max_y, cell.y)
 	var cam := get_node_or_null("Camera2D")
 	if cam:
+		cam.position.x = (min_x + max_x) * 0.5 * RocketPart.CELL_SIZE
 		cam.position.y = (min_y + max_y) * 0.5 * RocketPart.CELL_SIZE
 
 func _physics_process(delta: float) -> void:
@@ -348,14 +389,45 @@ func _physics_process(delta: float) -> void:
 			rotation_input = 0.0
 
 	var altitude := (global_position - planet_center).length() - launch_distance
-	var density := clampf(1.0 - altitude / ATMOSPHERE_HEIGHT, 0.0, 1.0)
-	density *= density
-	if density > 0.0:
-		apply_central_force(-DRAG_COEFFICIENT * aero_coefficient * density * linear_velocity)
+	atmosphere_density = clampf(1.0 - altitude / ATMOSPHERE_HEIGHT, 0.0, 1.0)
+	atmosphere_density *= atmosphere_density
+	if atmosphere_density > 0.0:
+		apply_central_force(-DRAG_COEFFICIENT * aero_coefficient * atmosphere_density * linear_velocity)
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if _hit_asteroid and _hit_planet:
+		return
+	var contact_count := state.get_contact_count()
+	for i in contact_count:
+		var collider := state.get_contact_collider_object(i)
+		if not _hit_asteroid and asteroid_target != null and collider == asteroid_target:
+			_hit_asteroid = true
+			call_deferred("emit_signal", "asteroid_hit", state.get_contact_collider_position(i))
+		elif not _hit_planet and planet != null and collider == planet:
+			_hit_planet = true
+			var r := global_position - planet_center
+			var air_velocity := planet_spin * Vector2(-r.y, r.x)
+			var relative_speed := (linear_velocity - air_velocity).length()
+			call_deferred("emit_signal", "planet_hit", state.get_contact_collider_position(i), relative_speed)
 
 func _process(delta: float) -> void:
 	calculate_stats()
 	_update_entry_heat()
+	_update_engine_intensity()
+	_update_rcs_intensity()
+
+func _update_engine_intensity() -> void:
+	var burning_count := 0
+	for thruster in $Thrusters.get_children():
+		if thruster.burning:
+			burning_count += 1
+	engine_intensity = (throttle / 100.0) * burning_count
+
+func _update_rcs_intensity() -> void:
+	var total := 0.0
+	for unit in $ControlUnits.get_children():
+		total += absf(unit._effective_input())
+	rcs_intensity = total
 
 func _update_entry_heat() -> void:
 	var intensity := 0.0
@@ -373,3 +445,4 @@ func _update_entry_heat() -> void:
 			$EntryHeat.material.set_shader_parameter("wind_dir",
 					rel_velocity.rotated(-rotation).normalized())
 	$EntryHeat.material.set_shader_parameter("intensity", intensity)
+	drag_intensity = intensity

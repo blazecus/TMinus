@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bgtaxcroi0k0v"]
+
+[ext_resource type="Shader" uid="uid://c6eagsgoqlw33" path="res://world/space.gdshader" id="1_inxkq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("1_inxkq")
+
+[node name="space scene" type="CanvasLayer" unique_id=1062649137]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=564369570]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+color = Color(0, 0, 0, 1)

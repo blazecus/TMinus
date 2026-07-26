@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bnbarxmr1f7qo"
+path="res://.godot/imported/Basement Floor.mp3-4afd8a2b9f4a4a7e6ba820970035e952.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Basement Floor.mp3"
+dest_files=["res://.godot/imported/Basement Floor.mp3-4afd8a2b9f4a4a7e6ba820970035e952.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

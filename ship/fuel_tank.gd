@@ -1,14 +1,16 @@
 class_name FuelTank
 extends RocketPart
 
-const MAX_FUEL := 300.0
-const DRY_MASS := 1.0
-const FULL_FUEL_MASS := 4.0
+const FUEL_DENSITY := 4.0 / 300.0
 
-var fuel := MAX_FUEL:
+var max_fuel := 150.0
+var dry_mass := 1.0
+var full_fuel_mass := 150.0 * FUEL_DENSITY
+
+var fuel := 0.0:
 	set(value):
-		fuel = clampf(value, 0.0, MAX_FUEL)
-		var new_mass := DRY_MASS + FULL_FUEL_MASS * fuel / MAX_FUEL
+		fuel = clampf(value, 0.0, max_fuel)
+		var new_mass := dry_mass + full_fuel_mass * fuel / max_fuel
 		if rocket != null:
 			rocket.mass += new_mass - mass
 			rocket.update_center_of_mass()
@@ -16,8 +18,9 @@ var fuel := MAX_FUEL:
 		queue_redraw()
 
 func _init() -> void:
-	mass = DRY_MASS + FULL_FUEL_MASS
 	grid_size = Vector2i(1, 2)
+	mass = dry_mass + full_fuel_mass
+	fuel = max_fuel
 
 func _draw() -> void:
 	var size := Vector2(grid_size) * CELL_SIZE
@@ -26,6 +29,6 @@ func _draw() -> void:
 	var bar := Rect2(-size.x * 0.5 + margin, -bar_height * 0.5, size.x - margin * 2.0, bar_height)
 	draw_rect(bar, Color(0.0, 0.0, 0.0, 0.65))
 	var fill := bar.grow(-1.0)
-	fill.size.x *= fuel / MAX_FUEL
+	fill.size.x *= fuel / max_fuel
 	if fill.size.x > 0.0:
 		draw_rect(fill, Color(0.3, 0.9, 0.4))

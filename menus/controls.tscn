@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://cp156h4i58s55"]
+
+[ext_resource type="Theme" uid="uid://ceq5b7qe5umby" path="res://world/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://b8ljb2ykj6jxv" path="res://menus/controls.gd" id="2_script"]
+[ext_resource type="Shader" uid="uid://c6eagsgoqlw33" path="res://world/space.gdshader" id="3_idf6w"]
+[ext_resource type="Texture2D" uid="uid://dppue08lnopwx" path="res://assets/thruster.png" id="4_xua5i"]
+[ext_resource type="Texture2D" uid="uid://ctinp77vq6jnj" path="res://assets/thruster2.png" id="5_54iqw"]
+[ext_resource type="Texture2D" uid="uid://lnlhuwjn5q3o" path="res://assets/fuel_tank.png" id="6_5pkfy"]
+[ext_resource type="Texture2D" uid="uid://ok0vmq141ltq" path="res://assets/fuel_tank_2.png" id="7_f5w2c"]
+[ext_resource type="Texture2D" uid="uid://bvg0wwm6im5d2" path="res://assets/control_unit.png" id="8_70pxo"]
+[ext_resource type="Texture2D" uid="uid://dixyr6i6ojjou" path="res://assets/control_unit2.png" id="9_t3nhn"]
+[ext_resource type="Texture2D" uid="uid://boodb2ktvblo3" path="res://assets/warhead.png" id="10_t342q"]
+[ext_resource type="Texture2D" uid="uid://dua1xjdfog7hc" path="res://assets/warhead2.png" id="11_xekdb"]
+[ext_resource type="Texture2D" uid="uid://igerq1blgr2w" path="res://assets/nose.png" id="12_cf0ox"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mp464"]
+shader = ExtResource("3_idf6w")
+
+[node name="Controls" type="Control" unique_id=65212940]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1592104140]
+material = SubResource("ShaderMaterial_mp464")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=301043524]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -322.0
+offset_top = 8.0
+offset_right = 318.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "CONTROLS AND INSTRUCTIONS"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="." unique_id=1011662243]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -260.0
+offset_right = 254.0
+offset_bottom = -132.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "A, D: steer rocket left and right
+M: open space map
+Shift, Control: increase and decrease thrust
+Building:"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Body2" type="Label" parent="." unique_id=1378034354]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -148.0
+offset_right = 382.0
+offset_bottom = 161.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = ": Thrusters. Blue is more powerful but consumes more fuel
+
+
+: Fuel tanks. These provide fuel to adjacent fuel tanks and thrusters. The taller tank is more efficient
+
+: Control units. These let you turn your rocket more easily
+
+: Warheads. These give you more explosive power
+
+: Nose. These reduce drag and allow you to place thrusters above or control units to the side"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Body3" type="Label" parent="." unique_id=312199517]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -434.0
+offset_top = 196.0
+offset_right = 438.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hint: hovering your mouse over your path in the map mode will show you where the asteroid will be at that point in your path"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=930945260]
+position = Vector2(128, 174)
+scale = Vector2(2, 2)
+texture = ExtResource("4_xua5i")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1819789548]
+position = Vector2(168, 174)
+scale = Vector2(2, 2)
+texture = ExtResource("5_54iqw")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=993524913]
+position = Vector2(128, 247)
+scale = Vector2(2, 2)
+texture = ExtResource("6_5pkfy")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1984218560]
+position = Vector2(168, 247)
+scale = Vector2(2, 2)
+texture = ExtResource("7_f5w2c")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1113986496]
+position = Vector2(128, 319)
+scale = Vector2(2, 2)
+texture = ExtResource("8_70pxo")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=1421708362]
+position = Vector2(168, 319)
+scale = Vector2(2, 2)
+texture = ExtResource("9_t3nhn")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=109426467]
+position = Vector2(128, 367)
+scale = Vector2(2, 2)
+texture = ExtResource("10_t342q")
+
+[node name="Sprite2D8" type="Sprite2D" parent="." unique_id=579699233]
+position = Vector2(168, 367)
+scale = Vector2(2, 2)
+texture = ExtResource("11_xekdb")
+
+[node name="Sprite2D10" type="Sprite2D" parent="." unique_id=2037507638]
+position = Vector2(168, 415)
+scale = Vector2(2, 2)
+texture = ExtResource("12_cf0ox")
+
+[node name="PlayButton" type="Button" parent="." unique_id=1003549360]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -139.0
+offset_right = 62.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "PLAY!"

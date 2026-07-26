@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2d50u2yvmvnn"
+path="res://.godot/imported/Echoes of Time.mp3-b90f5e301e524b0a0cb9fe38f4e44db9.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Echoes of Time.mp3"
+dest_files=["res://.godot/imported/Echoes of Time.mp3-b90f5e301e524b0a0cb9fe38f4e44db9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

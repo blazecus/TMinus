@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dga5dlgett2kf"]
+
+[ext_resource type="Theme" uid="uid://ceq5b7qe5umby" path="res://world/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://vv70chbmpvpi" path="res://menus/lose.gd" id="2_script"]
+[ext_resource type="Shader" uid="uid://c6eagsgoqlw33" path="res://world/space.gdshader" id="3_axkth"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rasil"]
+shader = ExtResource("3_axkth")
+
+[node name="Lose" type="Control" unique_id=1047586835]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=233045032]
+material = SubResource("ShaderMaterial_rasil")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1951083436]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -258.0
+offset_top = 192.0
+offset_right = 254.0
+offset_bottom = 267.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.35, 1)
+theme_override_font_sizes/font_size = 61
+text = "IMPACT!"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="." unique_id=444580599]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -44.0
+offset_right = 254.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Better luck next time!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MainMenuButton" type="Button" parent="." unique_id=841924883]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -280.0
+offset_right = 102.0
+offset_bottom = -240.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "MAIN MENU"

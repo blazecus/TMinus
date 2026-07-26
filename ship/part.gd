@@ -15,7 +15,7 @@ var placed := false
 var thrust := 1.0
 var attachment_directions := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
-func can_attach_towards(dir: Vector2i) -> bool:
+func can_attach_towards(dir: Vector2i, local_cell: Vector2i = Vector2i.ZERO) -> bool:
 	return attachment_directions.has(dir)
 
 func spawn(cell: Vector2i) -> void:

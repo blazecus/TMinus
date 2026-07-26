@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ship/control_unit2.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/control_unit2.png" id="2_tex"]
+[ext_resource type="Shader" path="res://ship/jet.gdshader" id="3_jet"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_left"]
+shader = ExtResource("3_jet")
+shader_parameter/intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_right"]
+shader = ExtResource("3_jet")
+shader_parameter/intensity = 0.0
+
+[node name="ControlUnit2" type="Sprite2D"]
+texture = ExtResource("2_tex")
+script = ExtResource("1_script")
+
+[node name="LeftJet" type="Node2D" parent="."]
+position = Vector2(-8, 0)
+rotation = 1.5707964
+z_index = -1
+
+[node name="Rect" type="ColorRect" parent="LeftJet"]
+material = SubResource("ShaderMaterial_left")
+offset_left = -4.0
+offset_right = 4.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="RightJet" type="Node2D" parent="."]
+position = Vector2(8, 0)
+rotation = -1.5707964
+z_index = -1
+
+[node name="Rect" type="ColorRect" parent="RightJet"]
+material = SubResource("ShaderMaterial_right")
+offset_left = -4.0
+offset_right = 4.0
+offset_bottom = 24.0
+mouse_filter = 2

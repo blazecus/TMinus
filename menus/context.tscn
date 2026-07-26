@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cc7ekm3spafb"]
+
+[ext_resource type="Theme" uid="uid://ceq5b7qe5umby" path="res://world/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://basnovukm2yj2" path="res://menus/context.gd" id="2_script"]
+[ext_resource type="Shader" uid="uid://c6eagsgoqlw33" path="res://world/space.gdshader" id="3_mp464"]
+[ext_resource type="PackedScene" uid="uid://bkhudace8gagu" path="res://menus/prop_asteroid.tscn" id="4_4mxw8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5jbn1"]
+shader = ExtResource("3_mp464")
+
+[node name="Context" type="Control" unique_id=1413910116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=330160616]
+material = SubResource("ShaderMaterial_5jbn1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" parent="." unique_id=1181878576 instance=ExtResource("4_4mxw8")]
+
+[node name="Sprite2D2" parent="." unique_id=1327430376 instance=ExtResource("4_4mxw8")]
+
+[node name="Sprite2D3" parent="." unique_id=336462824 instance=ExtResource("4_4mxw8")]
+
+[node name="Sprite2D4" parent="." unique_id=449581704 instance=ExtResource("4_4mxw8")]
+
+[node name="Sprite2D5" parent="." unique_id=1454361981 instance=ExtResource("4_4mxw8")]
+
+[node name="Sprite2D6" parent="." unique_id=1997742057 instance=ExtResource("4_4mxw8")]
+
+[node name="Title" type="Label" parent="." unique_id=185108912]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -194.0
+offset_top = 136.0
+offset_right = 190.0
+offset_bottom = 186.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "PROTECT EARTH"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="." unique_id=2131172386]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -108.0
+offset_right = 254.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "In 15 minutes, an asteroid will collide with Earth and end life as we know it. 
+
+It is too late to alter its course. You must build rockets to carry explosives and destroy the asteroid directly.
+
+Good luck, and use the next 15 minutes wisely!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ViewControlsButton" type="Button" parent="." unique_id=1805775707]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -184.0
+offset_right = 126.0
+offset_bottom = -144.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "VIEW CONTROLS"

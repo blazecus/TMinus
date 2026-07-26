@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b24brvdryummy"]
+
+[ext_resource type="Shader" uid="uid://dvcwelnev8qfo" path="res://explosion_particle.gdshader" id="1_hniud"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("1_hniud")
+shader_parameter/pixels_size = 1.00000004424012
+shader_parameter/color_red = Color(0.9, 0.15, 0.05, 1)
+shader_parameter/color_yellow = Color(1, 0.85, 0.1, 1)
+shader_parameter/color_gray = Color(0.35, 0.32, 0.3, 1)
+
+[node name="Node2D" type="Node2D" unique_id=2053415080]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=159268512]
+material = SubResource("ShaderMaterial_g4v7s")
+emitting = false
+amount = 64
+lifetime = 30.0
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 20.0
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 50.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+scale_amount_min = 1.5
+scale_amount_max = 30.0
+color = Color(1, 0, 0, 1)
+hue_variation_min = -1.0
+hue_variation_max = 1.0

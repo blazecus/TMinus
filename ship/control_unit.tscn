@@ -2,38 +2,51 @@
 
 [ext_resource type="Script" uid="uid://belp8fpsetm5h" path="res://ship/control_unit.gd" id="1_m6qko"]
 [ext_resource type="Texture2D" uid="uid://bvg0wwm6im5d2" path="res://assets/control_unit.png" id="1_sd10i"]
-[ext_resource type="Shader" path="res://ship/jet.gdshader" id="2_jet"]
+[ext_resource type="Shader" uid="uid://b2vfksx0r2w8t" path="res://ship/jet.gdshader" id="2_jet"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_left"]
 shader = ExtResource("2_jet")
 shader_parameter/intensity = 0.0
+shader_parameter/grid = Vector2(8, 24)
+shader_parameter/nozzle_width = 2.0
+shader_parameter/scroll_speed = 90.0
+shader_parameter/core_color = Color(0.98, 0.99, 1, 1)
+shader_parameter/mid_color = Color(0.85, 0.9, 0.95, 1)
+shader_parameter/edge_color = Color(0.62, 0.7, 0.78, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_right"]
 shader = ExtResource("2_jet")
 shader_parameter/intensity = 0.0
+shader_parameter/grid = Vector2(8, 24)
+shader_parameter/nozzle_width = 2.0
+shader_parameter/scroll_speed = 90.0
+shader_parameter/core_color = Color(0.98, 0.99, 1, 1)
+shader_parameter/mid_color = Color(0.85, 0.9, 0.95, 1)
+shader_parameter/edge_color = Color(0.62, 0.7, 0.78, 1)
 
 [node name="ControlUnit" type="Sprite2D" unique_id=655953692]
+z_index = 1
 texture = ExtResource("1_sd10i")
 script = ExtResource("1_m6qko")
 
-[node name="LeftJet" type="Node2D" parent="."]
+[node name="LeftJet" type="Node2D" parent="." unique_id=2103485593]
+z_index = -1
 position = Vector2(-8, 0)
 rotation = 1.5707964
-z_index = -1
 
-[node name="Rect" type="ColorRect" parent="LeftJet"]
+[node name="Rect" type="ColorRect" parent="LeftJet" unique_id=219314124]
 material = SubResource("ShaderMaterial_left")
 offset_left = -4.0
 offset_right = 4.0
 offset_bottom = 24.0
 mouse_filter = 2
 
-[node name="RightJet" type="Node2D" parent="."]
+[node name="RightJet" type="Node2D" parent="." unique_id=1656819498]
+z_index = -1
 position = Vector2(8, 0)
 rotation = -1.5707964
-z_index = -1
 
-[node name="Rect" type="ColorRect" parent="RightJet"]
+[node name="Rect" type="ColorRect" parent="RightJet" unique_id=1340046334]
 material = SubResource("ShaderMaterial_right")
 offset_left = -4.0
 offset_right = 4.0

@@ -33,13 +33,13 @@ void fragment() {
 	float exists = smoothstep(0.97, 1.0, raw);
 
 	float size_hash = noise2d(cell, 91.7);
-	float radius = mix(0.4, 1.0, size_hash);
+	float radius = mix(0.5, 1.4, size_hash);
 
 	vec2 p = local - vec2(0.5);
-	float p_len = radius * 2.2;
-	float p_width = radius * 0.12;
+	float p_len = radius * 3.4;
+	float p_width = radius * 0.08;
 
-	float core = 1.0 - smoothstep(radius * 0.25, radius * 0.5, length(p));
+	float core = 1.0 - smoothstep(radius * 0.18, radius * 0.3, length(p));
 	float horiz = max(0.0, 1.0 - abs(p.y) / p_width) * max(0.0, 1.0 - abs(p.x) / p_len);
 	float vert = max(0.0, 1.0 - abs(p.x) / p_width) * max(0.0, 1.0 - abs(p.y) / p_len);
 	float dot_shape = max(core, max(horiz, vert));

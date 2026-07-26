@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://0mbh5i4trtge"]
+
+[ext_resource type="Theme" uid="uid://ceq5b7qe5umby" path="res://world/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dpgahr5vkx3qx" path="res://menus/main_menu.gd" id="2_script"]
+[ext_resource type="Shader" uid="uid://c6eagsgoqlw33" path="res://world/space.gdshader" id="3_yjgyn"]
+[ext_resource type="Script" uid="uid://d15drgeds034r" path="res://menus/spinning_ship.gd" id="4_nc6jr"]
+[ext_resource type="Texture2D" uid="uid://dmxe8vt00gn0j" path="res://assets/earth_icon.png" id="4_oblsv"]
+[ext_resource type="Texture2D" uid="uid://d0haqqri43emk" path="res://assets/asteroid_icon.png" id="5_a63lr"]
+[ext_resource type="Texture2D" uid="uid://igerq1blgr2w" path="res://assets/nose.png" id="5_kk4mm"]
+[ext_resource type="Texture2D" uid="uid://boodb2ktvblo3" path="res://assets/warhead.png" id="6_rx1ud"]
+[ext_resource type="Texture2D" uid="uid://bvg0wwm6im5d2" path="res://assets/control_unit.png" id="7_wcdpt"]
+[ext_resource type="Texture2D" uid="uid://lnlhuwjn5q3o" path="res://assets/fuel_tank.png" id="8_u3dsk"]
+[ext_resource type="Texture2D" uid="uid://dppue08lnopwx" path="res://assets/thruster.png" id="9_ygrj5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plqap"]
+shader = ExtResource("3_yjgyn")
+
+[node name="MainMenu" type="Control" unique_id=1003728464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1415723587]
+material = SubResource("ShaderMaterial_plqap")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Earth" type="Sprite2D" parent="." unique_id=21033410]
+position = Vector2(752, 200)
+scale = Vector2(2, 2)
+texture = ExtResource("4_oblsv")
+
+[node name="Asteroid" type="Sprite2D" parent="." unique_id=983307394]
+position = Vector2(800, 144)
+texture = ExtResource("5_a63lr")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2091847295]
+position = Vector2(-8, 208)
+script = ExtResource("4_nc6jr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=707092628]
+position = Vector2(0, -24)
+texture = ExtResource("5_kk4mm")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D" unique_id=240895503]
+position = Vector2(0, -8)
+texture = ExtResource("6_rx1ud")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D" unique_id=1919951668]
+position = Vector2(0, 8)
+texture = ExtResource("7_wcdpt")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=1613867424]
+position = Vector2(0, 32)
+texture = ExtResource("8_u3dsk")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Node2D" unique_id=663223012]
+position = Vector2(0, 56)
+texture = ExtResource("9_ygrj5")
+
+[node name="CountdownBack" type="Panel" parent="." unique_id=1776742330]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 184.0
+offset_right = 126.0
+offset_bottom = 248.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_theme")
+
+[node name="Title" type="Label" parent="CountdownBack" unique_id=148632898]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -173.5
+offset_top = -30.0
+offset_right = 173.5
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "T MINUS"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1673481588]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -16.0
+offset_right = 90.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=673709377]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "PLAY"
+
+[node name="CreditsButton" type="Button" parent="VBoxContainer" unique_id=1378782467]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "CREDITS"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=473759716]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "QUIT"

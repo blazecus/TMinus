@@ -1,11 +1,10 @@
 shader_type canvas_item;
 
-uniform float altitude = 0.0;
-uniform float space_altitude = 5000.0;
-uniform vec2 away_from_planet = vec2(0.0, -1.0);
-uniform vec4 sky_color : source_color = vec4(0.45, 0.68, 0.9, 1.0);
-uniform vec4 horizon_color : source_color = vec4(0.72, 0.83, 0.92, 1.0);
-uniform vec4 space_color : source_color = vec4(0.01, 0.01, 0.03, 1.0);
+// Deep-space backdrop: always screen-locked, always just stars over a flat
+// space color. The actual sky/atmosphere/clouds near the planet are rendered
+// by atmosphere.gdshader as a real world-space object, which sits in front of
+// this layer and fades out to reveal it once you're clear of the atmosphere.
+uniform vec4 space_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
 const float cell_size = 0.007;
 
@@ -35,13 +34,13 @@ vec3 stars(vec2 uv) {
 	float exists = smoothstep(0.97, 1.0, raw);
 
 	float size_hash = noise2d(cell, 91.7);
-	float radius = mix(0.4, 1.0, size_hash);
+	float radius = mix(0.5, 1.4, size_hash);
 
 	vec2 p = local - vec2(0.5);
-	float p_len = radius * 2.2;
-	float p_width = radius * 0.12;
+	float p_len = radius * 3.4;
+	float p_width = radius * 0.08;
 
-	float core = 1.0 - smoothstep(radius * 0.25, radius * 0.5, length(p));
+	float core = 1.0 - smoothstep(radius * 0.13, radius * 0.3, length(p));
 	float horiz = max(0.0, 1.0 - abs(p.y) / p_width) * max(0.0, 1.0 - abs(p.x) / p_len);
 	float vert = max(0.0, 1.0 - abs(p.x) / p_width) * max(0.0, 1.0 - abs(p.y) / p_len);
 	float dot_shape = max(core, max(horiz, vert));
@@ -51,17 +50,7 @@ vec3 stars(vec2 uv) {
 }
 
 void fragment() {
-	float base = clamp(altitude / space_altitude, 0.0, 1.0);
-	vec2 centered = UV - vec2(0.5);
-
-	float axis = clamp(dot(centered, away_from_planet) + 0.5, 0.0, 1.0);
-	float t = clamp(base + axis * 0.5, 0.0, 1.0);
-
-	vec3 atmosphere = mix(horizon_color.rgb, sky_color.rgb, axis);
-	vec3 col = mix(atmosphere, space_color.rgb, t);
-
-	float star_visibility = smoothstep(0.6, 1.0, t);
-	col = max(col, stars(UV) * star_visibility);
-
+	vec3 col = space_color.rgb;
+	col = max(col, stars(UV));
 	COLOR = vec4(col, 1.0);
 }

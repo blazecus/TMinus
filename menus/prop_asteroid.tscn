@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bkhudace8gagu"]
+
+[ext_resource type="Texture2D" uid="uid://d0haqqri43emk" path="res://assets/asteroid_icon.png" id="1_x2rrf"]
+[ext_resource type="Script" uid="uid://cbsgthi5xaa6y" path="res://menus/prop_asteroid.gd" id="2_77mba"]
+
+[node name="Asteroid" type="Sprite2D" unique_id=1181878576]
+scale = Vector2(2, 2)
+texture = ExtResource("1_x2rrf")
+script = ExtResource("2_77mba")

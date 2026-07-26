@@ -1,3 +1,4 @@
+class_name Thruster
 extends RocketPart
 
 const HEAT_TIME := 15.0
@@ -7,6 +8,7 @@ const GIMBAL_MAX_ANGLE := 0.5
 const GIMBAL_RATE := 3.0
 const GIMBAL_ENGAGE_THRESHOLD := 0.5
 
+var fuel_multiplier := 1.0
 var fuel_pocket: FuelPocket = null
 var exhaust_clear := true
 var temperature := 0.0
@@ -58,9 +60,9 @@ func _physics_process(delta: float) -> void:
 	burning = false
 	if rocket == null or rocket.throttle <= 0.0 or fuel_pocket == null or not exhaust_clear:
 		return
-	if not fuel_pocket.drain(rocket.throttle / 50.0 * delta):
+	if not fuel_pocket.drain(rocket.throttle / 50.0 * fuel_multiplier * delta):
 		return
 	burning = true
 	var thrust_dir := Vector2.UP.rotated(rocket.rotation + gimbal_angle)
-	rocket.apply_force(thrust_dir * THRUST_POWER * rocket.throttle / 100.0,
+	rocket.apply_force(thrust_dir * THRUST_POWER * thrust * rocket.throttle / 100.0,
 			global_position - rocket.global_position)
